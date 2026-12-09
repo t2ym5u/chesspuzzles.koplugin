@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0] - 2026-12-09
+
+### Added
+- The Dashboard marks the Daily Challenge done once today's puzzle is
+  solved without a hint or the solution, rather than as soon as it is
+  opened. The game's own Statistics are unchanged.
+
+### Changed
+- Picks up game-common 1.24.0: the shared Display setting (larger text,
+  thicker grid lines, landscape controls on the left), Records and Daily
+  Challenge solves, board zoom where cells are small.
+
+
 ## [1.2.6] - 2026-12-09
 
 ### Changed

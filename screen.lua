@@ -23,6 +23,7 @@ local T               = require("ffi/util").template
 
 local ScreenBase  = require("screen_base")
 local DailySeed   = require("daily_seed")
+local PuzzleStats = require("puzzle_stats")
 local MenuHelper  = require("menu_helper")
 local Party       = require("party")
 local BoardWidget = lrequire("board_widget")
@@ -305,6 +306,29 @@ function ChessPuzzlesScreen:_settle(win)
     self:_markSeen(p.band, p.index, win and "1" or "2")
 end
 
+-- Records (game-common's puzzle_stats.lua), for the Daily Challenge the
+-- Dashboard marks done once solved: a puzzle (not a lesson) solved without a
+-- hint or the solution (a wrong move on the way still counts as solved).
+-- The game keeps its own statistics (rating, puzzles solved, streak of
+-- clean solves), so the shared "Records" menu entry is left out rather than
+-- shown next to them with a different "streak".
+function ChessPuzzlesScreen:solveRecord()
+    local g = self.game
+    if self.party or not g or not g:isSolved() or not g.puzzle or g.puzzle.band == "lessons" then
+        return nil
+    end
+    return {
+        size     = "",
+        level    = g.puzzle.band or "",
+        daily    = PuzzleStats.dayOfDate(g.daily) or false,
+        assisted = (g.hints or 0) > 0,
+    }
+end
+
+function ChessPuzzlesScreen:withRecordsItem(items)
+    return items
+end
+
 -- ---------------------------------------------------------------------------
 -- Starting puzzles
 -- ---------------------------------------------------------------------------
@@ -314,6 +338,7 @@ function ChessPuzzlesScreen:_startPuzzle(band, index, daily)
     if not p then return false end
     self:_cancelReply()
     self.game:setPuzzle(p, daily, not self:isSeen(band, index))
+    self:newPuzzle() -- records: a new puzzle, from whichever menu
     self.user_flip = false
     self.marks = nil
     self:_save()
