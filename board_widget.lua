@@ -211,9 +211,10 @@ function PuzzleBoardWidget:paintTo(bb, x, y)
     end
 
     -- Grid lines
-    local thick = math.max(2, math.floor(math.min(cw, ch) * 0.06))
+    local thick = self:lineWidth(math.max(2, math.floor(math.min(cw, ch) * 0.06)))
+    local thin  = self:lineWidth(1)
     for i = 0, n do
-        local lw    = (i == 0 or i == n) and thick or 1
+        local lw    = (i == 0 or i == n) and thick or thin
         local color = (i == 0 or i == n) and C_LINE or Blitbuffer.COLOR_GRAY_9
         -- Keep the outer frame inside the grid so it doesn't bleed into
         -- the label margin.
